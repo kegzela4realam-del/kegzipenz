@@ -1,0 +1,6 @@
+{
+  "name": "Minimal Expense Tracker",
+  "description": "A clean, minimal expense tracker for daily financial management with category and payment method tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
