@@ -181,8 +181,8 @@ export default function App() {
 
   if (!authReady) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F8F9FA]">
-        <div className="w-8 h-8 border-4 border-black/10 border-t-black rounded-full animate-spin" />
+      <div className="min-h-screen flex items-center justify-center bg-[#0A0A0A]">
+        <div className="w-8 h-8 border-4 border-white/10 border-t-white rounded-full animate-spin" />
       </div>
     );
   }
@@ -192,29 +192,29 @@ export default function App() {
   }
 
   return (
-    <div id="app-container" className="min-h-screen bg-[#F8F9FA] text-[#1A1A1A] font-sans selection:bg-blue-100 p-4 md:p-8">
+    <div id="app-container" className="min-h-screen bg-[#0A0A0A] text-[#F5F5F5] font-sans selection:bg-white/10 p-4 md:p-8">
       <div className="max-w-5xl mx-auto space-y-8">
         
         {/* Header */}
-        <header id="header" className="flex justify-between items-center border-b border-gray-200 pb-6">
+        <header id="header" className="flex justify-between items-center border-b border-white/5 pb-6">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+            <div className="flex items-center gap-2 text-[10px] font-bold text-white/30 uppercase tracking-widest">
               <UserIcon size={12} />
               <span>Signed in as {user?.displayName || user?.email}</span>
             </div>
-            <h1 className="text-3xl font-semibold tracking-tight">Ledger</h1>
+            <h1 className="text-3xl font-semibold tracking-tight text-white">Ledger</h1>
           </div>
           <div className="flex items-center gap-3">
             <button 
               onClick={() => setIsFormOpen(!isFormOpen)}
-              className="flex items-center gap-2 bg-[#1A1A1A] text-white px-4 py-2 rounded-full hover:bg-gray-800 transition-all active:scale-95 shadow-sm"
+              className="flex items-center gap-2 bg-white text-black px-4 py-2 rounded-full hover:bg-gray-200 transition-all active:scale-95 shadow-sm"
             >
               <Plus size={18} />
               <span className="text-sm font-medium hidden sm:inline">Add Entry</span>
             </button>
             <button 
               onClick={handleLogout}
-              className="p-2 text-gray-400 hover:text-black transition-colors rounded-full hover:bg-gray-100"
+              className="p-2 text-white/40 hover:text-white transition-colors rounded-full hover:bg-white/5"
               title="Sign Out"
             >
               <LogOut size={20} />
@@ -227,15 +227,15 @@ export default function App() {
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm flex flex-col justify-between h-40"
+            className="bg-[#141414] p-6 rounded-3xl border border-white/5 shadow-sm flex flex-col justify-between h-40"
           >
             <div className="flex justify-between items-start">
-              <span className="p-2 bg-blue-50 text-blue-600 rounded-xl"><LayoutDashboard size={20} /></span>
-              <span className="text-xs font-semibold text-gray-400 uppercase tracking-widest">Total Spent</span>
+              <span className="p-2 bg-blue-500/10 text-blue-400 rounded-xl"><LayoutDashboard size={20} /></span>
+              <span className="text-xs font-semibold text-white/30 uppercase tracking-widest">Total Spent</span>
             </div>
             <div className="space-y-1">
-              <p className="text-3xl font-bold tracking-tight">${totalSpent.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
-              <div className="flex items-center gap-1 text-xs text-gray-400">
+              <p className="text-3xl font-bold tracking-tight text-white">${totalSpent.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
+              <div className="flex items-center gap-1 text-xs text-white/30">
                 <ArrowUpRight size={14} className="text-red-400" />
                 <span>Personal ledger</span>
               </div>
@@ -246,15 +246,15 @@ export default function App() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm flex flex-col justify-between h-40"
+            className="bg-[#141414] p-6 rounded-3xl border border-white/5 shadow-sm flex flex-col justify-between h-40"
           >
              <div className="flex justify-between items-start">
-              <span className="p-2 bg-green-50 text-green-600 rounded-xl"><PieChart size={20} /></span>
-              <span className="text-xs font-semibold text-gray-400 uppercase tracking-widest">Top Category</span>
+              <span className="p-2 bg-green-500/10 text-green-400 rounded-xl"><PieChart size={20} /></span>
+              <span className="text-xs font-semibold text-white/30 uppercase tracking-widest">Top Category</span>
             </div>
             <div className="space-y-1">
-              <p className="text-3xl font-bold tracking-tight truncate pr-2">{categoryTotals[0]?.[0] || 'None'}</p>
-              <p className="text-xs text-gray-400">
+              <p className="text-3xl font-bold tracking-tight truncate pr-2 text-white">{categoryTotals[0]?.[0] || 'None'}</p>
+              <p className="text-xs text-white/30">
                 {categoryTotals[0] ? `$${categoryTotals[0][1].toLocaleString()}` : 'No data recorded'}
               </p>
             </div>
@@ -264,15 +264,15 @@ export default function App() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm flex flex-col justify-between h-40"
+            className="bg-[#141414] p-6 rounded-3xl border border-white/5 shadow-sm flex flex-col justify-between h-40"
           >
              <div className="flex justify-between items-start">
-              <span className="p-2 bg-orange-50 text-orange-600 rounded-xl"><TrendingDown size={20} /></span>
-              <span className="text-xs font-semibold text-gray-400 uppercase tracking-widest">Records</span>
+              <span className="p-2 bg-orange-500/10 text-orange-400 rounded-xl"><TrendingDown size={20} /></span>
+              <span className="text-xs font-semibold text-white/30 uppercase tracking-widest">Records</span>
             </div>
             <div className="space-y-1">
-              <p className="text-3xl font-bold tracking-tight">{expenses.length}</p>
-              <p className="text-xs text-gray-400">Individual transactions</p>
+              <p className="text-3xl font-bold tracking-tight text-white">{expenses.length}</p>
+              <p className="text-xs text-white/30">Individual transactions</p>
             </div>
           </motion.div>
         </div>
@@ -287,21 +287,21 @@ export default function App() {
               exit={{ opacity: 0, height: 0 }}
               className="overflow-hidden"
             >
-              <form onSubmit={addExpense} className="bg-white p-8 rounded-3xl border border-gray-200 shadow-xl space-y-6">
+              <form onSubmit={addExpense} className="bg-[#141414] p-8 rounded-3xl border border-white/10 shadow-2xl shadow-black/40 space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-gray-400 uppercase tracking-widest">Description</label>
+                    <label className="text-xs font-bold text-white/30 uppercase tracking-widest">Description</label>
                     <input 
                       type="text" 
                       required
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
                       placeholder="Coffee, Groceries, Rent..."
-                      className="w-full bg-gray-50 border-none rounded-xl p-3 focus:ring-2 focus:ring-black outline-none transition-all placeholder:text-gray-300 text-sm"
+                      className="w-full bg-white/5 border-none rounded-xl p-3 focus:ring-2 focus:ring-white/20 outline-none transition-all placeholder:text-white/10 text-sm text-white"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-gray-400 uppercase tracking-widest">Amount ($)</label>
+                    <label className="text-xs font-bold text-white/30 uppercase tracking-widest">Amount ($)</label>
                     <input 
                       type="number" 
                       step="0.01"
@@ -309,41 +309,41 @@ export default function App() {
                       value={amount}
                       onChange={(e) => setAmount(e.target.value)}
                       placeholder="0.00"
-                      className="w-full bg-gray-50 border-none rounded-xl p-3 focus:ring-2 focus:ring-black outline-none transition-all placeholder:text-gray-300 text-sm"
+                      className="w-full bg-white/5 border-none rounded-xl p-3 focus:ring-2 focus:ring-white/20 outline-none transition-all placeholder:text-white/10 text-sm text-white"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-gray-400 uppercase tracking-widest">Category</label>
+                    <label className="text-xs font-bold text-white/30 uppercase tracking-widest">Category</label>
                     <select 
                       value={category}
                       onChange={(e) => setCategory(e.target.value as Category)}
-                      className="w-full bg-gray-50 border-none rounded-xl p-3 focus:ring-2 focus:ring-black outline-none transition-all cursor-pointer text-sm"
+                      className="w-full bg-white/5 border-none rounded-xl p-3 focus:ring-2 focus:ring-white/20 outline-none transition-all cursor-pointer text-sm text-white"
                     >
                       {CATEGORIES.map(c => (
-                        <option key={c} value={c}>{c}</option>
+                        <option key={c} value={c} className="bg-[#141414]">{c}</option>
                       ))}
                     </select>
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-gray-400 uppercase tracking-widest">Payment Method</label>
+                    <label className="text-xs font-bold text-white/30 uppercase tracking-widest">Payment Method</label>
                     <select 
                       value={paymentMethod}
                       onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)}
-                      className="w-full bg-gray-50 border-none rounded-xl p-3 focus:ring-2 focus:ring-black outline-none transition-all cursor-pointer text-sm"
+                      className="w-full bg-white/5 border-none rounded-xl p-3 focus:ring-2 focus:ring-white/20 outline-none transition-all cursor-pointer text-sm text-white"
                     >
                       {PAYMENT_METHODS.map(m => (
-                        <option key={m} value={m}>{m}</option>
+                        <option key={m} value={m} className="bg-[#141414]">{m}</option>
                       ))}
                     </select>
                   </div>
                   <div className="space-y-2 md:col-span-2">
-                    <label className="text-xs font-bold text-gray-400 uppercase tracking-widest">Date</label>
+                    <label className="text-xs font-bold text-white/30 uppercase tracking-widest">Date</label>
                     <input 
                       type="date" 
                       required
                       value={date}
                       onChange={(e) => setDate(e.target.value)}
-                      className="w-full bg-gray-50 border-none rounded-xl p-3 focus:ring-2 focus:ring-black outline-none transition-all cursor-pointer text-sm"
+                      className="w-full bg-white/5 border-none rounded-xl p-3 focus:ring-2 focus:ring-white/20 outline-none transition-all cursor-pointer text-sm text-white"
                     />
                   </div>
                 </div>
@@ -351,13 +351,13 @@ export default function App() {
                   <button 
                     type="button"
                     onClick={() => setIsFormOpen(false)}
-                    className="px-6 py-2 text-sm font-semibold text-gray-500 hover:text-black transition-colors"
+                    className="px-6 py-2 text-sm font-semibold text-white/40 hover:text-white transition-colors"
                   >
                     Cancel
                   </button>
                   <button 
                     type="submit"
-                    className="bg-[#1A1A1A] text-white px-8 py-2 rounded-xl text-sm font-semibold hover:bg-gray-800 transition-all shadow-md active:scale-95"
+                    className="bg-white text-black px-8 py-2 rounded-xl text-sm font-semibold hover:bg-gray-200 transition-all shadow-md active:scale-95"
                   >
                     Save Entry
                   </button>
@@ -370,30 +370,30 @@ export default function App() {
         {/* Table Content */}
         <div id="records-section" className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-gray-400 uppercase tracking-widest">Recent Activity</h2>
-            <div className="text-xs text-gray-400 italic">Showing {expenses.length} entries</div>
+            <h2 className="text-sm font-bold text-white/30 uppercase tracking-widest">Recent Activity</h2>
+            <div className="text-xs text-white/30 italic">Showing {expenses.length} entries</div>
           </div>
           
-          <div className="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
+          <div className="bg-[#141414] rounded-3xl border border-white/5 shadow-sm overflow-hidden">
             <div className="overflow-x-auto">
               <table id="expense-table" className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-gray-50">
-                    <th className="px-6 py-4 text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] w-32">Date</th>
-                    <th className="px-6 py-4 text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em]">Description</th>
-                    <th className="px-6 py-4 text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em]">Category</th>
-                    <th className="px-6 py-4 text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em]">Method</th>
-                    <th className="px-6 py-4 text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] text-right">Amount</th>
+                  <tr className="border-b border-white/5">
+                    <th className="px-6 py-4 text-[10px] font-bold text-white/30 uppercase tracking-[0.2em] w-32">Date</th>
+                    <th className="px-6 py-4 text-[10px] font-bold text-white/30 uppercase tracking-[0.2em]">Description</th>
+                    <th className="px-6 py-4 text-[10px] font-bold text-white/30 uppercase tracking-[0.2em]">Category</th>
+                    <th className="px-6 py-4 text-[10px] font-bold text-white/30 uppercase tracking-[0.2em]">Method</th>
+                    <th className="px-6 py-4 text-[10px] font-bold text-white/30 uppercase tracking-[0.2em] text-right">Amount</th>
                     <th className="px-6 py-4 w-16"></th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-50">
+                <tbody className="divide-y divide-white/5">
                   <AnimatePresence initial={false}>
                     {loading ? (
                        <tr>
-                        <td colSpan={6} className="px-6 py-20 text-center text-gray-400">
+                        <td colSpan={6} className="px-6 py-20 text-center text-white/20">
                           <div className="flex flex-col items-center gap-3">
-                            <div className="w-8 h-8 border-4 border-black/10 border-t-black rounded-full animate-spin" />
+                            <div className="w-8 h-8 border-4 border-white/10 border-t-white rounded-full animate-spin" />
                             <p className="text-sm font-medium">Syncing with database...</p>
                           </div>
                         </td>
@@ -406,38 +406,38 @@ export default function App() {
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0, x: -20 }}
-                          className="group hover:bg-gray-50/50 transition-colors"
+                          className="group hover:bg-white/5 transition-colors"
                         >
                           <td className="px-6 py-4">
-                            <span className="flex items-center gap-2 text-xs font-mono text-gray-500">
+                            <span className="flex items-center gap-2 text-xs font-mono text-white/40">
                                <Calendar size={12} className="opacity-40" />
                                {new Date(expense.date).toLocaleDateString(undefined, {month: 'short', day: 'numeric'})}
                             </span>
                           </td>
                           <td className="px-6 py-4">
-                            <span className="text-sm font-medium text-gray-900 leading-none">{expense.description}</span>
+                            <span className="text-sm font-medium text-white leading-none">{expense.description}</span>
                           </td>
                           <td className="px-6 py-4">
-                            <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-gray-100 text-[10px] font-bold text-gray-600 uppercase tracking-wide">
+                            <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-white/10 text-[10px] font-bold text-white uppercase tracking-wide">
                               <Tag size={10} className="opacity-60" />
                               {expense.category}
                             </span>
                           </td>
                           <td className="px-6 py-4">
-                            <span className="flex items-center gap-2 text-xs text-gray-500">
+                            <span className="flex items-center gap-2 text-xs text-white/40">
                               <CreditCard size={12} className="opacity-40" />
                               {expense.paymentMethod}
                             </span>
                           </td>
                           <td className="px-6 py-4 text-right">
-                            <span className="text-sm font-bold text-gray-900 font-mono tracking-tight">
+                            <span className="text-sm font-bold text-white font-mono tracking-tight">
                               ${expense.amount.toFixed(2)}
                             </span>
                           </td>
                           <td className="px-6 py-4 text-right">
                             <button 
                               onClick={() => deleteExpense((expense._id || expense.id)!)}
-                              className="p-2 text-gray-300 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100 outline-none"
+                              className="p-2 text-white/20 hover:text-red-400 transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100 outline-none"
                               title="Delete entry"
                             >
                               <Trash2 size={16} />
@@ -447,9 +447,9 @@ export default function App() {
                       ))
                     ) : (
                       <tr>
-                        <td colSpan={6} className="px-6 py-20 text-center text-gray-400">
+                        <td colSpan={6} className="px-6 py-20 text-center text-white/20">
                           <div className="flex flex-col items-center gap-3">
-                            <DollarSign size={32} className="opacity-20" />
+                            <DollarSign size={32} className="opacity-10" />
                             <p className="text-sm font-medium">No records found. Start by adding your first expense.</p>
                           </div>
                         </td>
@@ -463,8 +463,8 @@ export default function App() {
         </div>
 
         {/* Footer info */}
-        <footer className="pt-8 text-center border-t border-gray-100">
-          <p className="text-[10px] font-bold text-gray-300 uppercase tracking-[0.3em]">Built for Daily Use • Connected to Cloud</p>
+        <footer className="pt-8 text-center border-t border-white/5">
+          <p className="text-[10px] font-bold text-white/10 uppercase tracking-[0.3em]">Built for Daily Use • Connected to Cloud</p>
         </footer>
       </div>
     </div>
